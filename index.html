@@ -7,51 +7,151 @@
 </head>
 <body>
 
-  <h1>First Step</h1>
-  <p>Plataforma web para comparar de forma simples e objetiva as especificações técnicas de tênis de corrida das principais marcas do mercado.</p>
+  <header>
+    <h1>First Step</h1>
+    <p>Plataforma web para comparar de forma simples e objetiva as especificações técnicas de tênis de corrida das principais marcas do mercado.</p>
 
-  <h2>Marcas e Categorias Avaliadas</h2>
-  <ul>
-    <li>Nike — Modelos de rodagem diária e velocidade (ex: Pegasus 42)</li>
-    <li>Mizuno — Modelos com foco em amortecimento e estabilidade (ex: Wave Neo Pryzma)</li>
-    <li>Adidas — Tênis leves para treinos de ritmo e provas</li>
-    <li>Asics — Calçados de alto conforto para longas distâncias</li>
-  </ul>
+    <nav aria-label="Navegação principal">
+      <ul>
+        <li><a href="#marcas">Marcas Avaliadas</a></li>
+        <li><a href="#comparativo">Comparativo Técnico</a></li>
+        <li><a href="#destaque">Destaque da Semana</a></li>
+        <li><a href="#avaliacao">Avaliar Tênis</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <h2>Comparativo Técnico Inicial</h2>
-  <table border="1">
-    <thead>
-      <tr>
-        <th>Modelo</th>
-        <th>Marca</th>
-        <th>Drop</th>
-        <th>Indicação Principal</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Pegasus 42</td>
-        <td>Nike</td>
-        <td>10 mm</td>
-        <td>Rodagem diária e treinos versáteis</td>
-      </tr>
-      <tr>
-        <td>Wave Neo Pryzma</td>
-        <td>Mizuno</td>
-        <td>8 mm</td>
-        <td>Amortecimento macio e conforto</td>
-      </tr>
-    </tbody>
-  </table>
+  <main>
+    <section id="marcas">
+      <h2>Marcas e Categorias Avaliadas</h2>
+      <ul>
+        <li>Nike — Modelos de rodagem diária e velocidade (ex: Pegasus 42)</li>
+        <li>Mizuno — Modelos com foco em amortecimento e estabilidade (ex: Wave Neo Pryzma)</li>
+        <li>Adidas — Tênis leves para treinos de ritmo e provas</li>
+        <li>Asics — Calçados de alto conforto para longas distâncias</li>
+      </ul>
+    </section>
 
-  <h2>Fonte de Referência Técnica</h2>
-  <p>
-    Consulte análises detalhadas de calçados no canal 
-    <a href="https://www.youtube.com/@TenisCerto" target="_blank" rel="noopener noreferrer">Tênis Certo</a>.
-  </p>
+    <section id="comparativo">
+      <h2>Comparativo Técnico Inicial</h2>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Marca</th>
+            <th>Drop</th>
+            <th>Indicação Principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Pegasus 42</td>
+            <td>Nike</td>
+            <td>10 mm</td>
+            <td>Rodagem diária e treinos versáteis</td>
+          </tr>
+          <tr>
+            <td>Wave Neo Pryzma</td>
+            <td>Mizuno</td>
+            <td>8 mm</td>
+            <td>Amortecimento macio e conforto</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-  <h2>Destaque da Semana</h2>
-  <img src="assets/images/tenis-corrida.png" alt="Tênis de corrida esportivo exibido de perfil para análise de entressola e cabedal" width="350">
+    <section id="destaque">
+      <h2>Destaque da Semana</h2>
+      <figure>
+        <img src="assets/images/tenis-corrida.png" alt="Tênis de corrida esportivo exibido de perfil para análise de entressola e cabedal" width="350">
+        <figcaption>Análise de perfil da entressola e cabedal do modelo destaque.</figcaption>
+      </figure>
+      <p>
+        Consulte análises detalhadas de calçados no canal 
+        <a href="https://www.youtube.com/@TenisCerto" target="_blank" rel="noopener noreferrer">Tênis Certo</a>.
+      </p>
+    </section>
+
+    <section id="avaliacao">
+      <h2>Avalie seu Tênis de Corrida</h2>
+      <p>Compartilhe sua experiência com algum modelo das marcas analisadas para ajudar outros corredores.</p>
+
+      <div role="status" aria-live="polite">
+        <span>Aviso: As avaliações enviadas passam por moderação técnica antes da publicação.</span>
+        <button type="button" aria-label="Fechar aviso de moderação">✕</button>
+      </div>
+
+      <form action="#avaliacao" method="post">
+        <fieldset>
+          <legend>Dados do Corredor e do Calçado</legend>
+
+          <div>
+            <label for="nome-corredor">Nome completo:</label>
+            <input type="text" id="nome-corredor" name="nome_corredor" required>
+          </div>
+
+          <div>
+            <label for="email-corredor">E-mail de contato:</label>
+            <input type="email" id="email-corredor" name="email_corredor" required>
+          </div>
+
+          <div>
+            <label for="marca-tenis">Marca do tênis:</label>
+            <select id="marca-tenis" name="marca_tenis" required>
+              <option value="">Selecione uma marca</option>
+              <option value="nike">Nike</option>
+              <option value="mizuno">Mizuno</option>
+              <option value="adidas">Adidas</option>
+              <option value="asics">Asics</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="modelo-tenis">Modelo avaliado:</label>
+            <input type="text" id="modelo-tenis" name="modelo_tenis" placeholder="Ex: Pegasus 42" required>
+          </div>
+
+          <div>
+            <label for="km-rodados">Quilometragem já percorrida (km):</label>
+            <input type="number" id="km-rodados" name="km_rodados" min="1" max="2000" required>
+          </div>
+
+          <div>
+            <label for="data-compra">Data de início de uso:</label>
+            <input type="date" id="data-compra" name="data_compra">
+          </div>
+
+          <fieldset>
+            <legend>Principal tipo de treino com este tênis:</legend>
+            <div>
+              <input type="radio" id="treino-rodagem" name="tipo_treino" value="rodagem" required>
+              <label for="treino-rodagem">Rodagem diária</label>
+            </div>
+            <div>
+              <input type="radio" id="treino-velocidade" name="tipo_treino" value="velocidade">
+              <label for="treino-velocidade">Treino de velocidade / tiro</label>
+            </div>
+            <div>
+              <input type="radio" id="treino-prova" name="tipo_treino" value="prova">
+              <label for="treino-prova">Provas de longa distância</label>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="comentario-avaliacao">Resumo da sua experiência:</label>
+            <textarea id="comentario-avaliacao" name="comentario_avaliacao" rows="4" cols="40" required></textarea>
+          </div>
+
+          <button type="submit">Enviar Avaliação</button>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>First Step — Projeto Integrador de Desenvolvimento Front-end para Web (2026).</p>
+    <p>Referência técnica de análises: <a href="https://www.youtube.com/@TenisCerto" target="_blank" rel="noopener noreferrer">Canal Tênis Certo</a>.</p>
+  </footer>
 
 </body>
 </html>
