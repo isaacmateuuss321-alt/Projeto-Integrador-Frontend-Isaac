@@ -9,6 +9,18 @@
 </head>
 <body>
 
+  <!--
+    Diagnóstico de Empilhamento e Desafio Extra (Aula 08 - Passo 5):
+    1. Contextos de empilhamento identificados na página (DevTools > Elements/Layout):
+       - Contexto 1: <html> (elemento raiz do documento).
+       - Contexto 2: <header id="cabecalho-principal"> (criado por position: sticky + z-index: 100).
+       - Contexto 3: <article class="card-modelo"> durante o estado :hover (criado por transform: translateY(-4px)).
+    2. Prevenção de conflito no dropdown:
+       Como .card-modelo:hover cria um contexto de empilhamento local via transform, se o
+       <header> não tivesse z-index definido junto ao position: sticky, o submenu dropdown
+       poderia ficar atrás dos cartões da grade ao rolar a página. Definir z-index: 100 no
+       cabeçalho garante que o dropdown sobreponha qualquer seção do <main>.
+  -->
   <header id="cabecalho-principal">
     <div class="marca-topo">
       <!--
@@ -33,10 +45,25 @@
       </div>
     </div>
 
+    <button type="button" class="btn-hamburger" aria-label="Abrir menu de navegação" aria-expanded="false">
+      <span class="linha-hamburger"></span>
+      <span class="linha-hamburger"></span>
+      <span class="linha-hamburger"></span>
+    </button>
+
     <nav aria-label="Navegação principal">
       <ul>
-        <li><a href="#marcas">Modelos em Grade</a></li>
-        <li><a href="#comparativo">Comparativo Técnico</a></li>
+        <li><a href="#marcas" class="ativo" aria-current="page">Modelos</a></li>
+        <li class="item-dropdown">
+          <a href="#marcas" aria-haspopup="true">Marcas ▾</a>
+          <ul class="submenu-dropdown">
+            <li><a href="#card-nike">Nike</a></li>
+            <li><a href="#card-mizuno">Mizuno</a></li>
+            <li><a href="#card-adidas">Adidas</a></li>
+            <li><a href="#card-asics">Asics</a></li>
+          </ul>
+        </li>
+        <li><a href="#comparativo">Comparativo</a></li>
         <li><a href="#grafico-canvas">Amortecimento</a></li>
         <li><a href="#destaque">Destaque</a></li>
         <li><a href="#trilha">Trilha</a></li>
@@ -49,7 +76,7 @@
     <section id="marcas" class="card-secao">
       <h2>Modelos e Marcas Avaliadas</h2>
       <div class="grade-modelos">
-        <article class="card-modelo">
+        <article id="card-nike" class="card-modelo">
           <span class="tag-marca">Nike</span>
           <h3>Pegasus 42</h3>
           <p>Rodagem diária versátil com resposta equilibrada para treinos contínuos.</p>
@@ -59,7 +86,7 @@
           </ul>
         </article>
 
-        <article class="card-modelo">
+        <article id="card-mizuno" class="card-modelo">
           <span class="tag-marca">Mizuno</span>
           <h3>Wave Neo Pryzma</h3>
           <p>Foco em amortecimento macio, estabilidade e transição suave.</p>
@@ -69,7 +96,7 @@
           </ul>
         </article>
 
-        <article class="card-modelo">
+        <article id="card-adidas" class="card-modelo">
           <span class="tag-marca">Adidas</span>
           <h3>Adizero SL2</h3>
           <p>Construção leve voltada para treinos de ritmo e rodagens rápidas.</p>
@@ -79,7 +106,7 @@
           </ul>
         </article>
 
-        <article class="card-modelo">
+        <article id="card-asics" class="card-modelo">
           <span class="tag-marca">Asics</span>
           <h3>Gel-Nimbus 27</h3>
           <p>Máxima proteção contra impacto para longas distâncias e recuperação.</p>
