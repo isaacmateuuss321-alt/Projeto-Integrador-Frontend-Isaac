@@ -16,6 +16,7 @@
         <li><a href="#marcas">Marcas Avaliadas</a></li>
         <li><a href="#comparativo">Comparativo Técnico</a></li>
         <li><a href="#destaque">Destaque da Semana</a></li>
+        <li><a href="#trilha">Trilha de Treino</a></li>
         <li><a href="#avaliacao">Avaliar Tênis</a></li>
       </ul>
     </nav>
@@ -70,6 +71,26 @@
         Consulte análises detalhadas de calçados no canal 
         <a href="https://www.youtube.com/@TenisCerto" target="_blank" rel="noopener noreferrer">Tênis Certo</a>.
       </p>
+    </section>
+
+    <section id="trilha">
+      <h2>Trilha Sonora para Ritmo de Treino</h2>
+      <p>Dê play na trilha motivacional abaixo enquanto compara os modelos e planeja sua próxima rodagem.</p>
+
+      <!--
+        Justificativa de preload="metadata":
+        Como esta faixa de áudio fica em uma seção secundária abaixo da dobra inicial e tem
+        mais de 1,8 MB, preload="metadata" evita o download completo automático do arquivo
+        (que ocorreria com preload="auto"), economizando dados móveis do visitante, mas já
+        carrega a duração total e permite reprodução imediata assim que o usuário clicar em Play.
+      -->
+      <audio id="player-trilha" controls preload="metadata">
+        <source src="assets/audio/331music-run-591901.mp3" type="audio/mpeg">
+        <source src="assets/audio/331music-run-591901.aac" type="audio/aac">
+        Seu navegador não suporta o elemento de áudio HTML5.
+      </audio>
+
+      <p><small id="status-codec"></small></p>
     </section>
 
     <section id="avaliacao">
@@ -152,6 +173,26 @@
     <p>First Step — Projeto Integrador de Desenvolvimento Front-end para Web (2026).</p>
     <p>Referência técnica de análises: <a href="https://www.youtube.com/@TenisCerto" target="_blank" rel="noopener noreferrer">Canal Tênis Certo</a>.</p>
   </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const player = document.getElementById("player-trilha");
+      const statusCodec = document.getElementById("status-codec");
+      const fontes = [
+        { rotulo: "MP3 (audio/mpeg)", mime: "audio/mpeg" },
+        { rotulo: "AAC (audio/aac)", mime: "audio/aac" }
+      ];
+
+      let escolhido = fontes.find(f => player.canPlayType(f.mime) === "probably")
+                   || fontes.find(f => player.canPlayType(f.mime) === "maybe");
+
+      if (escolhido) {
+        statusCodec.textContent = "Formato preferencial detectado pelo navegador: " + escolhido.rotulo + ".";
+      } else {
+        statusCodec.textContent = "Nenhum formato nativo prioritário detectado.";
+      }
+    });
+  </script>
 
 </body>
 </html>
