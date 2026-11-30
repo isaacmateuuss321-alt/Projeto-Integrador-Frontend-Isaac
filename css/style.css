@@ -1,5 +1,5 @@
 /* ==========================================================================
-   First Step — Folha de Estilos (Aulas 06, 07 e 08: Menus, Sticky e Dropdown)
+   First Step — Folha de Estilos (Aulas 06 a 11: Layout, Menus e Faixas DOM)
    Nota sobre unidades tipográficas: Todo font-size deste projeto utiliza 'rem'
    (em vez de 'px') para respeitar o tamanho de fonte raiz configurado pelo
    usuário no navegador, garantindo acessibilidade e escala proporcional.
@@ -345,6 +345,102 @@ main {
 
 .tabela-comparativa tbody tr:nth-child(even) {
   background-color: #f8fafc;
+}
+
+/* ==========================================================================
+   Estilos da Análise Dinâmica via DOM (Aula 11)
+   ========================================================================== */
+.resumo-analise {
+  background-color: #f8fafc;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-medio);
+  margin-bottom: var(--espaco-medio);
+  font-weight: 600;
+  color: var(--cor-primaria);
+}
+
+.grade-resultados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--espaco-medio);
+  margin-bottom: var(--espaco-grande);
+}
+
+.item-resultado {
+  border: 1px solid var(--cor-borda);
+  border-left-width: 6px;
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-medio);
+  background-color: #ffffff;
+}
+
+.item-resultado h3 {
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem 0;
+  color: var(--cor-primaria);
+}
+
+.item-resultado p {
+  font-size: 0.875rem;
+  margin: 0 0 0.65rem 0;
+  color: #475569;
+}
+
+.badge-faixa {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.25rem;
+}
+
+/* Cores distintas por faixa de classificação (classList.add) */
+.faixa-elite {
+  border-left-color: #16a34a;
+  background-color: #f0fdf4;
+}
+
+.faixa-elite .badge-faixa {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.faixa-intermediario {
+  border-left-color: #0284c7;
+  background-color: #f0f9ff;
+}
+
+.faixa-intermediario .badge-faixa {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.faixa-entrada {
+  border-left-color: #f97316;
+  background-color: #fff7ed;
+}
+
+.faixa-entrada .badge-faixa {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+.subtitulo-agrupamento {
+  font-size: 1.1rem;
+  color: var(--cor-primaria);
+  margin: 0 0 0.5rem 0;
+}
+
+.lista-agrupada {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+.lista-agrupada li {
+  margin-bottom: 0.35rem;
+  font-size: 0.925rem;
 }
 
 /* Selos interativos lado a lado com Flexbox */
