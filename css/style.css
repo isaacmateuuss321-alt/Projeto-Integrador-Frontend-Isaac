@@ -1,5 +1,5 @@
 /* ==========================================================================
-   First Step — Folha de Estilos (Aulas 06 e 07: Flexbox, Grid e Pseudo-classes)
+   First Step — Folha de Estilos (Aulas 06, 07 e 08: Menus, Sticky e Dropdown)
    Nota sobre unidades tipográficas: Todo font-size deste projeto utiliza 'rem'
    (em vez de 'px') para respeitar o tamanho de fonte raiz configurado pelo
    usuário no navegador, garantindo acessibilidade e escala proporcional.
@@ -23,6 +23,11 @@
   --raio-borda: 0.5rem;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
 body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
@@ -30,8 +35,11 @@ body {
   color: var(--cor-texto);
 }
 
-/* Barra de navegação principal com Flexbox (Aula 07 - Passo 1) */
+/* Barra de navegação principal com Flexbox + position: sticky (Aula 08 - Passos 2 e 4) */
 #cabecalho-principal {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   background-color: var(--cor-primaria);
   color: var(--cor-superficie);
   padding: var(--espaco-medio) var(--espaco-grande);
@@ -60,19 +68,19 @@ body {
   margin: 0.25rem 0 0 0;
 }
 
-/* Combinador descendente (#cabecalho-principal nav ul):
-   Escolhido intencionalmente para estilizar apenas a lista de navegação do topo
-   em linha com Flexbox, sem afetar as listas de marcas ou de formulários. */
-#cabecalho-principal nav ul {
+/* Combinador descendente (#cabecalho-principal nav > ul):
+   Estiliza apenas o menu principal em linha com Flexbox, sem afetar o submenu dropdown. */
+#cabecalho-principal nav > ul {
   list-style-type: none;
   padding: 0;
   margin: 0;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
-/* Estados de link na ordem LoVe / HAte (Link, Visited, Hover, Active) + :focus-visible */
+/* Estados de link na ordem LoVe / HAte (Link, Visited, Hover, Active) */
 a:link {
   color: var(--cor-secundaria);
   text-decoration: none;
@@ -92,24 +100,100 @@ a:active {
   color: var(--cor-destaque-hover);
 }
 
+/* Links da navbar com estado .ativo e :hover consistente (Aula 08 - Passo 2) */
 #cabecalho-principal nav a {
   display: inline-block;
-  padding: 0.4rem 0.65rem;
+  padding: 0.45rem 0.75rem;
   border-radius: 0.375rem;
-  color: #38bdf8;
+  color: #e2e8f0;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+#cabecalho-principal nav a.ativo,
 #cabecalho-principal nav a:hover {
-  background-color: rgba(249, 115, 22, 0.15);
-  color: var(--cor-destaque);
+  background-color: var(--cor-destaque);
+  color: var(--cor-superficie);
   text-decoration: none;
 }
 
 #cabecalho-principal nav a:focus-visible {
-  outline: 2px solid var(--cor-destaque);
+  outline: 2px solid #38bdf8;
   outline-offset: 2px;
-  color: var(--cor-superficie);
+}
+
+/* Menu Dropdown via :hover sem "buracos" (Aula 08 - Passo 3) */
+.item-dropdown {
+  position: relative;
+}
+
+.submenu-dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 11rem;
+  list-style-type: none;
+  margin: 0;
+  padding: 0.35rem 0 0 0;
+  z-index: 200;
+}
+
+.submenu-dropdown li {
+  background-color: #1e293b;
+  border-left: 1px solid #334155;
+  border-right: 1px solid #334155;
+}
+
+.submenu-dropdown li:first-child {
+  border-top: 2px solid var(--cor-destaque);
+  border-top-left-radius: 0.375rem;
+  border-top-right-radius: 0.375rem;
+}
+
+.submenu-dropdown li:last-child {
+  border-bottom: 1px solid #334155;
+  border-bottom-left-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
+}
+
+#cabecalho-principal .submenu-dropdown a {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+/* Exibe o dropdown ao passar o cursor ou navegar por teclado (:focus-within) */
+.item-dropdown:hover .submenu-dropdown,
+.item-dropdown:focus-within .submenu-dropdown {
+  display: block;
+}
+
+/* Botão Hambúrguer estrutural para telas estreitas (Aula 08 - Passo 6) */
+.btn-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  background: transparent;
+  border: 1px solid #475569;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.linha-hamburger {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  background-color: var(--cor-superficie);
+}
+
+@media (max-width: 48rem) {
+  .btn-hamburger {
+    display: flex;
+  }
 }
 
 /* Container principal */
@@ -164,8 +248,7 @@ main {
   box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
 }
 
-/* Pseudo-classe estrutural :first-child (Aula 07 - Passo 3):
-   Diferencia visualmente o primeiro cartão da grade como modelo destaque editorial. */
+/* Pseudo-classe estrutural :first-child (Aula 07 - Passo 3) */
 .card-modelo:first-child {
   border-top: 4px solid var(--cor-destaque);
   background-color: #fff7ed;
