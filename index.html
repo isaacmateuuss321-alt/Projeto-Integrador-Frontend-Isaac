@@ -4,12 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>First Step — Comparador de Tênis de Corrida</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header>
+  <header id="cabecalho-principal">
     <!--
-      Observação de nitidez SVG (Passo 5):
+      Observação de nitidez SVG (Aula 05):
       Ao redimensionar a janela do navegador ou aplicar zoom (200%+), este logotipo SVG
       inline mantém bordas perfeitamente nítidas e sem serrilhado, pois é renderizado a
       partir de curvas e formas matemáticas vetoriais definidas pelo viewBox, ao contrário
@@ -40,9 +42,9 @@
   </header>
 
   <main>
-    <section id="marcas">
+    <section id="marcas" class="card-secao">
       <h2>Marcas e Categorias Avaliadas</h2>
-      <ul>
+      <ul class="lista-marcas">
         <li>Nike — Modelos de rodagem diária e velocidade (ex: Pegasus 42)</li>
         <li>Mizuno — Modelos com foco em amortecimento e estabilidade (ex: Wave Neo Pryzma)</li>
         <li>Adidas — Tênis leves para treinos de ritmo e provas</li>
@@ -50,9 +52,9 @@
       </ul>
     </section>
 
-    <section id="comparativo">
+    <section id="comparativo" class="card-secao">
       <h2>Comparativo Técnico Inicial</h2>
-      <table border="1">
+      <table class="tabela-comparativa">
         <thead>
           <tr>
             <th>Modelo</th>
@@ -78,7 +80,7 @@
       </table>
     </section>
 
-    <section id="grafico-canvas">
+    <section id="grafico-canvas" class="card-secao">
       <h2>Índice Visual de Amortecimento (Escala 0 a 10)</h2>
       <p>Comparação gráfica animada do nível de absorção de impacto entre os modelos em destaque:</p>
 
@@ -103,10 +105,10 @@
       </article>
     </section>
 
-    <section id="destaque">
+    <section id="destaque" class="card-secao">
       <h2>Destaque da Semana</h2>
       <figure>
-        <img src="assets/images/tenis-corrida.png" alt="Tênis de corrida esportivo exibido de perfil para análise de entressola e cabedal" width="350">
+        <img class="imagem-destaque" src="assets/images/tenis-corrida.png" alt="Tênis de corrida esportivo exibido de perfil para análise de entressola e cabedal">
         <figcaption>Análise de perfil da entressola e cabedal do modelo destaque.</figcaption>
       </figure>
       <p>
@@ -115,7 +117,7 @@
       </p>
     </section>
 
-    <section id="trilha">
+    <section id="trilha" class="card-secao">
       <h2>Trilha Sonora para Ritmo de Treino</h2>
       <p>Dê play na trilha motivacional abaixo enquanto compara os modelos e planeja sua próxima rodagem.</p>
 
@@ -135,11 +137,11 @@
       <p><small id="status-codec"></small></p>
     </section>
 
-    <section id="avaliacao">
+    <section id="avaliacao" class="card-secao">
       <h2>Avalie seu Tênis de Corrida</h2>
       <p>Compartilhe sua experiência com algum modelo das marcas analisadas para ajudar outros corredores.</p>
 
-      <div role="status" aria-live="polite">
+      <div class="destaque-box" role="status" aria-live="polite">
         <span>Aviso: As avaliações enviadas passam por moderação técnica antes da publicação.</span>
         <button type="button" aria-label="Fechar aviso de moderação">✕</button>
       </div>
@@ -205,13 +207,13 @@
             <textarea id="comentario-avaliacao" name="comentario_avaliacao" rows="4" cols="40" required></textarea>
           </div>
 
-          <button type="submit">Enviar Avaliação</button>
+          <button type="submit" class="botao-primario">Enviar Avaliação</button>
         </fieldset>
       </form>
     </section>
   </main>
 
-  <footer>
+  <footer id="rodape-principal">
     <p>First Step — Projeto Integrador de Desenvolvimento Front-end para Web (2026).</p>
     <p>Referência técnica de análises: <a href="https://www.youtube.com/@TenisCerto" target="_blank" rel="noopener noreferrer">Canal Tênis Certo</a>.</p>
   </footer>
