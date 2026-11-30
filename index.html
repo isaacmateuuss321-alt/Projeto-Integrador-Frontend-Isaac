@@ -8,6 +8,22 @@
 <body>
 
   <header>
+    <!--
+      Observação de nitidez SVG (Passo 5):
+      Ao redimensionar a janela do navegador ou aplicar zoom (200%+), este logotipo SVG
+      inline mantém bordas perfeitamente nítidas e sem serrilhado, pois é renderizado a
+      partir de curvas e formas matemáticas vetoriais definidas pelo viewBox, ao contrário
+      de imagens rasterizadas (PNG/JPG).
+    -->
+    <svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-labelledby="titulo-logo-svg">
+      <title id="titulo-logo-svg">Logotipo First Step — Ícone de tênis de corrida em movimento</title>
+      <circle cx="32" cy="32" r="30" fill="#1e293b" />
+      <path d="M16 40 C22 40, 28 32, 36 32 L48 32 C50 32, 52 34, 52 36 L52 40 C52 42, 50 44, 48 44 L16 44 C14 44, 12 42, 12 40 Z" fill="#f97316" />
+      <path d="M22 32 L28 22 L36 26 L42 32 Z" fill="#38bdf8" />
+      <line x1="8" y1="26" x2="20" y2="26" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="6" y1="32" x2="16" y2="32" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+
     <h1>First Step</h1>
     <p>Plataforma web para comparar de forma simples e objetiva as especificações técnicas de tênis de corrida das principais marcas do mercado.</p>
 
@@ -15,6 +31,7 @@
       <ul>
         <li><a href="#marcas">Marcas Avaliadas</a></li>
         <li><a href="#comparativo">Comparativo Técnico</a></li>
+        <li><a href="#grafico-canvas">Índice de Amortecimento</a></li>
         <li><a href="#destaque">Destaque da Semana</a></li>
         <li><a href="#trilha">Trilha de Treino</a></li>
         <li><a href="#avaliacao">Avaliar Tênis</a></li>
@@ -59,6 +76,31 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section id="grafico-canvas">
+      <h2>Índice Visual de Amortecimento (Escala 0 a 10)</h2>
+      <p>Comparação gráfica animada do nível de absorção de impacto entre os modelos em destaque:</p>
+
+      <canvas id="canvas-amortecimento" width="480" height="310">
+        Gráfico comparativo de índice de amortecimento (escala de 0 a 10): Nike Pegasus 42 possui índice 8.0, Mizuno Wave Neo Pryzma possui índice 9.2, Adidas Adizero SL2 possui índice 7.8 e Asics Gel-Nimbus 27 possui índice 9.5.
+      </canvas>
+
+      <article>
+        <h3>Selos de Destaque Técnico</h3>
+        <p>Passe o cursor sobre os selos abaixo:</p>
+
+        <div>
+          <svg id="selo-svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Selo interativo em SVG">
+            <circle id="circulo-svg" cx="60" cy="60" r="45" fill="#0284c7" />
+            <text x="60" y="65" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14">SVG</text>
+          </svg>
+
+          <canvas id="selo-canvas" width="120" height="120">
+            Selo interativo circular em Canvas representando a comparação de resposta ao cursor do mouse.
+          </canvas>
+        </div>
+      </article>
     </section>
 
     <section id="destaque">
@@ -175,22 +217,107 @@
   </footer>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const player = document.getElementById("player-trilha");
-      const statusCodec = document.getElementById("status-codec");
-      const fontes = [
-        { rotulo: "MP3 (audio/mpeg)", mime: "audio/mpeg" },
-        { rotulo: "AAC (audio/aac)", mime: "audio/aac" }
-      ];
+    // 1. Detecção de codec de áudio (Aula 04)
+    const player = document.getElementById("player-trilha");
+    const statusCodec = document.getElementById("status-codec");
+    const fontes = [
+      { rotulo: "MP3 (audio/mpeg)", mime: "audio/mpeg" },
+      { rotulo: "AAC (audio/aac)", mime: "audio/aac" }
+    ];
 
-      let escolhido = fontes.find(f => player.canPlayType(f.mime) === "probably")
-                   || fontes.find(f => player.canPlayType(f.mime) === "maybe");
+    let escolhido = fontes.find(f => player.canPlayType(f.mime) === "probably")
+                 || fontes.find(f => player.canPlayType(f.mime) === "maybe");
 
-      if (escolhido) {
-        statusCodec.textContent = "Formato preferencial detectado pelo navegador: " + escolhido.rotulo + ".";
-      } else {
-        statusCodec.textContent = "Nenhum formato nativo prioritário detectado.";
+    if (escolhido) {
+      statusCodec.textContent = "Formato preferencial detectado pelo navegador: " + escolhido.rotulo + ".";
+    } else {
+      statusCodec.textContent = "Nenhum formato nativo prioritário detectado.";
+    }
+
+    // 2. Gráfico animado em Canvas 2D com requestAnimationFrame e clearRect (Aula 05)
+    const canvasGrafico = document.getElementById("canvas-amortecimento");
+    const ctx = canvasGrafico.getContext("2d");
+    const modelos = [
+      { nome: "Nike Pegasus 42", nota: 8.0, cor: "#f97316" },
+      { nome: "Mizuno Wave Neo Pryzma", nota: 9.2, cor: "#0284c7" },
+      { nome: "Adidas Adizero SL2", nota: 7.8, cor: "#16a34a" },
+      { nome: "Asics Gel-Nimbus 27", nota: 9.5, cor: "#7c3aed" }
+    ];
+    let progresso = 0;
+
+    function desenharGrafico() {
+      ctx.clearRect(0, 0, canvasGrafico.width, canvasGrafico.height);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, canvasGrafico.width, canvasGrafico.height);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.strokeRect(0, 0, canvasGrafico.width, canvasGrafico.height);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 14px sans-serif";
+      ctx.fillText("Índice de Amortecimento por Modelo (0 a 10)", 20, 28);
+
+      modelos.forEach((item, index) => {
+        const y = 58 + index * 62;
+        const larguraMaxima = 280;
+        const larguraAtual = (item.nota / 10) * larguraMaxima * progresso;
+
+        ctx.fillStyle = "#334155";
+        ctx.font = "13px sans-serif";
+        ctx.fillText(item.nome, 20, y - 6);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.fillRect(20, y, larguraMaxima, 22);
+
+        ctx.fillStyle = item.cor;
+        ctx.fillRect(20, y, larguraAtual, 22);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 13px sans-serif";
+        ctx.fillText((item.nota * progresso).toFixed(1) + " / 10", 315, y + 16);
+      });
+
+      if (progresso < 1) {
+        progresso = Math.min(1, progresso + 0.03);
+        requestAnimationFrame(desenharGrafico);
       }
+    }
+
+    desenharGrafico();
+
+    /*
+      3. Comparação técnica do Desafio Extra (SVG vs. Canvas):
+      - No SVG (3 linhas): cada forma é um elemento real no DOM e aceita addEventListener
+        diretamente para mouseenter e mouseleave.
+      - No Canvas (19 linhas): a área é apenas uma grade de pixels; exige uma função
+        manual de redesenho completo e cálculo trigonométrico (distância euclidiana
+        entre o ponteiro e o centro do círculo) a cada evento mousemove.
+    */
+    const circuloSvg = document.getElementById("circulo-svg");
+    circuloSvg.addEventListener("mouseenter", () => circuloSvg.setAttribute("fill", "#f97316"));
+    circuloSvg.addEventListener("mouseleave", () => circuloSvg.setAttribute("fill", "#0284c7"));
+
+    const seloCanvas = document.getElementById("selo-canvas");
+    const ctxSelo = seloCanvas.getContext("2d");
+    function desenharSeloCanvas(cor) {
+      ctxSelo.clearRect(0, 0, 120, 120);
+      ctxSelo.beginPath();
+      ctxSelo.arc(60, 60, 45, 0, Math.PI * 2);
+      ctxSelo.fillStyle = cor;
+      ctxSelo.fill();
+      ctxSelo.fillStyle = "#ffffff";
+      ctxSelo.font = "14px sans-serif";
+      ctxSelo.textAlign = "center";
+      ctxSelo.fillText("Canvas", 60, 65);
+    }
+    desenharSeloCanvas("#0284c7");
+
+    seloCanvas.addEventListener("mousemove", (evento) => {
+      const rect = seloCanvas.getBoundingClientRect();
+      const dx = (evento.clientX - rect.left) - 60;
+      const dy = (evento.clientY - rect.top) - 60;
+      const dentroDoCirculo = Math.sqrt(dx * dx + dy * dy) <= 45;
+      desenharSeloCanvas(dentroDoCirculo ? "#f97316" : "#0284c7");
     });
   </script>
 
