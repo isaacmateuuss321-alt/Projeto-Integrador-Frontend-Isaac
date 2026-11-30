@@ -45,13 +45,13 @@
       </div>
     </div>
 
-    <button type="button" class="btn-hamburger" aria-label="Abrir menu de navegação" aria-expanded="false">
+    <button type="button" id="btn-menu-mobile" class="btn-hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-principal">
       <span class="linha-hamburger"></span>
       <span class="linha-hamburger"></span>
       <span class="linha-hamburger"></span>
     </button>
 
-    <nav aria-label="Navegação principal">
+    <nav id="menu-principal" aria-label="Navegação principal">
       <ul>
         <li><a href="#marcas" class="ativo" aria-current="page">Modelos</a></li>
         <li class="item-dropdown">
@@ -65,6 +65,7 @@
         </li>
         <li><a href="#comparativo">Comparativo</a></li>
         <li><a href="#resultado-analise">Análise DOM</a></li>
+        <li><a href="#lista-interativa-secao">Minha Lista</a></li>
         <li><a href="#grafico-canvas">Amortecimento</a></li>
         <li><a href="#destaque">Destaque</a></li>
         <li><a href="#trilha">Trilha</a></li>
@@ -163,6 +164,48 @@
       <h2>Análise Técnica de Score e Faixas de Performance</h2>
     </section>
 
+    <!-- Seção Interativa da Aula 12: Eventos, Delegação, Busca e Estado -->
+    <section id="lista-interativa-secao" class="card-secao">
+      <h2>Minha Lista de Comparação e Testes</h2>
+      <p>Filtre modelos, marque os que você já testou na pista ou adicione novos tênis para comparar (atalho: pressione <strong>/</strong> para buscar).</p>
+
+      <div class="controles-interativos">
+        <div class="campo-busca-grupo">
+          <label for="busca-tenis">Buscar por modelo ou marca:</label>
+          <input type="search" id="busca-tenis" placeholder="Ex: Pegasus, Mizuno, Asics...">
+        </div>
+
+        <button type="button" id="btn-filtro-testados" class="botao-estado" aria-pressed="false">
+          Mostrar apenas já testados
+        </button>
+      </div>
+
+      <form id="form-novo-tenis" class="form-inline-tenis">
+        <div class="campo-inline">
+          <label for="novo-nome-tenis">Novo modelo:</label>
+          <input type="text" id="novo-nome-tenis" placeholder="Ex: Superblast 2" required>
+        </div>
+        <div class="campo-inline">
+          <label for="nova-marca-tenis">Marca:</label>
+          <select id="nova-marca-tenis" required>
+            <option value="Nike">Nike</option>
+            <option value="Mizuno">Mizuno</option>
+            <option value="Adidas">Adidas</option>
+            <option value="Asics">Asics</option>
+          </select>
+        </div>
+        <div class="campo-inline">
+          <label for="nova-categoria-tenis">Categoria:</label>
+          <input type="text" id="nova-categoria-tenis" placeholder="Ex: Rodagem / Prova" required>
+        </div>
+        <button type="submit" class="botao-primario">Adicionar à Lista</button>
+      </form>
+
+      <p id="resumo-lista-interativa" class="resumo-analise" aria-live="polite"></p>
+
+      <ul id="lista-interativa" class="lista-cards-interativos"></ul>
+    </section>
+
     <section id="grafico-canvas" class="card-secao">
       <h2>Índice Visual de Amortecimento (Escala 0 a 10)</h2>
       <p>Comparação gráfica animada do nível de absorção de impacto entre os modelos em destaque:</p>
@@ -226,7 +269,7 @@
 
       <div class="destaque-box" role="status" aria-live="polite">
         <span>Aviso: As avaliações enviadas passam por moderação técnica antes da publicação.</span>
-        <button type="button" aria-label="Fechar aviso de moderação">✕</button>
+        <button type="button" id="btn-fechar-aviso" aria-label="Fechar aviso de moderação">✕</button>
       </div>
 
       <form action="#avaliacao" method="post">
@@ -406,7 +449,6 @@
     });
   </script>
 
-  <script src="js/logica.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 </html>
