@@ -1,0 +1,247 @@
+/* ==========================================================================
+   First Step — Folha de Estilos Base (Aula 06)
+   Nota sobre unidades tipográficas: Todo font-size deste projeto utiliza 'rem'
+   (em vez de 'px') para respeitar o tamanho de fonte raiz configurado pelo
+   usuário no navegador, garantindo acessibilidade e escala proporcional.
+   ========================================================================== */
+
+:root {
+  /* Cores do tema esportivo First Step */
+  --cor-primaria: #0f172a;
+  --cor-destaque: #f97316;
+  --cor-destaque-hover: #ea580c;
+  --cor-secundaria: #0284c7;
+  --cor-fundo: #f1f5f9;
+  --cor-superficie: #ffffff;
+  --cor-texto: #1e293b;
+  --cor-borda: #cbd5e1;
+
+  /* Espaçamento e bordas */
+  --espaco-pequeno: 0.5rem;
+  --espaco-medio: 1rem;
+  --espaco-grande: 1.5rem;
+  --raio-borda: 0.5rem;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+}
+
+/* Seletor de ID para o cabeçalho único da página */
+#cabecalho-principal {
+  background-color: var(--cor-primaria);
+  color: var(--cor-superficie);
+  padding: var(--espaco-grande);
+  border-bottom: 4px solid var(--cor-destaque);
+}
+
+#cabecalho-principal h1 {
+  font-size: 2rem;
+  margin: var(--espaco-pequeno) 0;
+}
+
+#cabecalho-principal p {
+  font-size: 1rem;
+  color: #e2e8f0;
+  margin-bottom: var(--espaco-medio);
+}
+
+/* Combinador descendente (#cabecalho-principal nav ul):
+   Escolhido intencionalmente para estilizar apenas a lista de navegação do topo
+   em linha, sem afetar as listas de marcas ou de formulários no restante da página. */
+#cabecalho-principal nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-medio);
+}
+
+/* Estados de link na ordem LoVe / HAte (Link, Visited, Hover, Active) */
+a:link {
+  color: var(--cor-secundaria);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:visited {
+  color: #0369a1;
+}
+
+a:hover {
+  color: var(--cor-destaque);
+  text-decoration: underline;
+}
+
+a:active {
+  color: var(--cor-destaque-hover);
+}
+
+/* Ajuste específico de contraste para os links sobre o fundo escuro do cabeçalho */
+#cabecalho-principal a:link,
+#cabecalho-principal a:visited {
+  color: #38bdf8;
+}
+
+#cabecalho-principal a:hover,
+#cabecalho-principal a:active {
+  color: var(--cor-destaque);
+}
+
+/* Container principal */
+main {
+  max-width: 56rem;
+  margin: var(--espaco-grande) auto;
+  padding: 0 var(--espaco-medio);
+}
+
+/* Classes reutilizáveis com Box Model explícito (padding, border, margin) */
+.card-secao {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-grande);
+  margin-bottom: var(--espaco-grande);
+}
+
+.card-secao h2 {
+  font-size: 1.375rem;
+  color: var(--cor-primaria);
+  margin-top: 0;
+  margin-bottom: var(--espaco-medio);
+  border-left: 4px solid var(--cor-destaque);
+  padding-left: var(--espaco-pequeno);
+}
+
+.destaque-box {
+  background-color: #fff7ed;
+  border: 1px solid #fdba74;
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-medio);
+  margin-bottom: var(--espaco-medio);
+}
+
+.botao-primario {
+  background-color: var(--cor-destaque);
+  color: var(--cor-superficie);
+  border: 2px solid var(--cor-destaque-hover);
+  border-radius: var(--raio-borda);
+  padding: 0.625rem 1.25rem;
+  margin-top: var(--espaco-medio);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.botao-primario:hover {
+  background-color: var(--cor-destaque-hover);
+}
+
+/* Estilização da lista com list-style-type apropriado e combinador filho direto (>) */
+.lista-marcas {
+  list-style-type: square;
+  padding-left: 1.25rem;
+  margin: 0;
+}
+
+/* Combinador filho direto (.lista-marcas > li):
+   Aplica espaçamento vertical apenas nos itens diretos da lista de marcas,
+   evitando interferir caso algum item venha a ter uma sublista interna. */
+.lista-marcas > li {
+  margin-bottom: var(--espaco-pequeno);
+  font-size: 1rem;
+}
+
+/* Estilização da tabela comparativa */
+.tabela-comparativa {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--espaco-pequeno);
+  font-size: 0.95rem;
+}
+
+.tabela-comparativa th,
+.tabela-comparativa td {
+  border: 1px solid var(--cor-borda);
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.tabela-comparativa thead {
+  background-color: var(--cor-primaria);
+  color: var(--cor-superficie);
+}
+
+/* Desafio Extra: object-fit: cover com proporção panorâmica para exibir o tênis inteiro sem cortes */
+#destaque figure {
+  margin: 0 0 var(--espaco-medio) 0;
+}
+
+.imagem-destaque {
+  width: 100%;
+  max-width: 34rem;
+  height: 13.5rem;
+  object-fit: cover;
+  object-position: center;
+  background-color: #ffffff;
+  border-radius: var(--raio-borda);
+  border: 1px solid var(--cor-borda);
+  padding: var(--espaco-pequeno);
+}
+
+#destaque figcaption {
+  font-size: 0.875rem;
+  color: #475569;
+  margin-top: var(--espaco-pequeno);
+}
+
+/* Campos do formulário */
+form fieldset {
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-medio);
+  margin-bottom: var(--espaco-medio);
+}
+
+form legend {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0 var(--espaco-pequeno);
+}
+
+form div {
+  margin-bottom: 0.75rem;
+}
+
+form label {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="number"],
+form input[type="date"],
+form select,
+form textarea {
+  width: 100%;
+  padding: var(--espaco-pequeno);
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+/* Rodapé */
+#rodape-principal {
+  background-color: var(--cor-primaria);
+  color: #cbd5e1;
+  text-align: center;
+  padding: var(--espaco-grande);
+  font-size: 0.9rem;
+}
