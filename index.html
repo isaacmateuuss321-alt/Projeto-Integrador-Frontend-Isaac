@@ -10,46 +10,85 @@
 <body>
 
   <header id="cabecalho-principal">
-    <!--
-      Observação de nitidez SVG (Aula 05):
-      Ao redimensionar a janela do navegador ou aplicar zoom (200%+), este logotipo SVG
-      inline mantém bordas perfeitamente nítidas e sem serrilhado, pois é renderizado a
-      partir de curvas e formas matemáticas vetoriais definidas pelo viewBox, ao contrário
-      de imagens rasterizadas (PNG/JPG).
-    -->
-    <svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-labelledby="titulo-logo-svg">
-      <title id="titulo-logo-svg">Logotipo First Step — Ícone de tênis de corrida em movimento</title>
-      <circle cx="32" cy="32" r="30" fill="#1e293b" />
-      <path d="M16 40 C22 40, 28 32, 36 32 L48 32 C50 32, 52 34, 52 36 L52 40 C52 42, 50 44, 48 44 L16 44 C14 44, 12 42, 12 40 Z" fill="#f97316" />
-      <path d="M22 32 L28 22 L36 26 L42 32 Z" fill="#38bdf8" />
-      <line x1="8" y1="26" x2="20" y2="26" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
-      <line x1="6" y1="32" x2="16" y2="32" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
-    </svg>
+    <div class="marca-topo">
+      <!--
+        Observação de nitidez SVG (Aula 05):
+        Ao redimensionar a janela do navegador ou aplicar zoom (200%+), este logotipo SVG
+        inline mantém bordas perfeitamente nítidas e sem serrilhado, pois é renderizado a
+        partir de curvas e formas matemáticas vetoriais definidas pelo viewBox, ao contrário
+        de imagens rasterizadas (PNG/JPG).
+      -->
+      <svg width="56" height="56" viewBox="0 0 64 64" role="img" aria-labelledby="titulo-logo-svg">
+        <title id="titulo-logo-svg">Logotipo First Step — Ícone de tênis de corrida em movimento</title>
+        <circle cx="32" cy="32" r="30" fill="#1e293b" />
+        <path d="M16 40 C22 40, 28 32, 36 32 L48 32 C50 32, 52 34, 52 36 L52 40 C52 42, 50 44, 48 44 L16 44 C14 44, 12 42, 12 40 Z" fill="#f97316" />
+        <path d="M22 32 L28 22 L36 26 L42 32 Z" fill="#38bdf8" />
+        <line x1="8" y1="26" x2="20" y2="26" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="6" y1="32" x2="16" y2="32" stroke="#f8fafc" stroke-width="2.5" stroke-linecap="round" />
+      </svg>
 
-    <h1>First Step</h1>
-    <p>Plataforma web para comparar de forma simples e objetiva as especificações técnicas de tênis de corrida das principais marcas do mercado.</p>
+      <div>
+        <h1>First Step</h1>
+        <p>Comparador técnico de tênis de corrida das principais marcas do mercado.</p>
+      </div>
+    </div>
 
     <nav aria-label="Navegação principal">
       <ul>
-        <li><a href="#marcas">Marcas Avaliadas</a></li>
+        <li><a href="#marcas">Modelos em Grade</a></li>
         <li><a href="#comparativo">Comparativo Técnico</a></li>
-        <li><a href="#grafico-canvas">Índice de Amortecimento</a></li>
-        <li><a href="#destaque">Destaque da Semana</a></li>
-        <li><a href="#trilha">Trilha de Treino</a></li>
-        <li><a href="#avaliacao">Avaliar Tênis</a></li>
+        <li><a href="#grafico-canvas">Amortecimento</a></li>
+        <li><a href="#destaque">Destaque</a></li>
+        <li><a href="#trilha">Trilha</a></li>
+        <li><a href="#avaliacao">Avaliar</a></li>
       </ul>
     </nav>
   </header>
 
   <main>
     <section id="marcas" class="card-secao">
-      <h2>Marcas e Categorias Avaliadas</h2>
-      <ul class="lista-marcas">
-        <li>Nike — Modelos de rodagem diária e velocidade (ex: Pegasus 42)</li>
-        <li>Mizuno — Modelos com foco em amortecimento e estabilidade (ex: Wave Neo Pryzma)</li>
-        <li>Adidas — Tênis leves para treinos de ritmo e provas</li>
-        <li>Asics — Calçados de alto conforto para longas distâncias</li>
-      </ul>
+      <h2>Modelos e Marcas Avaliadas</h2>
+      <div class="grade-modelos">
+        <article class="card-modelo">
+          <span class="tag-marca">Nike</span>
+          <h3>Pegasus 42</h3>
+          <p>Rodagem diária versátil com resposta equilibrada para treinos contínuos.</p>
+          <ul class="lista-marcas">
+            <li>Drop: 10 mm</li>
+            <li>Categoria: Treino diário</li>
+          </ul>
+        </article>
+
+        <article class="card-modelo">
+          <span class="tag-marca">Mizuno</span>
+          <h3>Wave Neo Pryzma</h3>
+          <p>Foco em amortecimento macio, estabilidade e transição suave.</p>
+          <ul class="lista-marcas">
+            <li>Drop: 8 mm</li>
+            <li>Categoria: Amortecimento</li>
+          </ul>
+        </article>
+
+        <article class="card-modelo">
+          <span class="tag-marca">Adidas</span>
+          <h3>Adizero SL2</h3>
+          <p>Construção leve voltada para treinos de ritmo e rodagens rápidas.</p>
+          <ul class="lista-marcas">
+            <li>Drop: 9 mm</li>
+            <li>Categoria: Ritmo / Velocidade</li>
+          </ul>
+        </article>
+
+        <article class="card-modelo">
+          <span class="tag-marca">Asics</span>
+          <h3>Gel-Nimbus 27</h3>
+          <p>Máxima proteção contra impacto para longas distâncias e recuperação.</p>
+          <ul class="lista-marcas">
+            <li>Drop: 8 mm</li>
+            <li>Categoria: Máximo conforto</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <section id="comparativo" class="card-secao">
@@ -76,6 +115,18 @@
             <td>8 mm</td>
             <td>Amortecimento macio e conforto</td>
           </tr>
+          <tr>
+            <td>Adizero SL2</td>
+            <td>Adidas</td>
+            <td>9 mm</td>
+            <td>Treinos de ritmo e provas curtas</td>
+          </tr>
+          <tr>
+            <td>Gel-Nimbus 27</td>
+            <td>Asics</td>
+            <td>8 mm</td>
+            <td>Rodagens longas e máxima proteção</td>
+          </tr>
         </tbody>
       </table>
     </section>
@@ -92,7 +143,7 @@
         <h3>Selos de Destaque Técnico</h3>
         <p>Passe o cursor sobre os selos abaixo:</p>
 
-        <div>
+        <div class="selos-container">
           <svg id="selo-svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Selo interativo em SVG">
             <circle id="circulo-svg" cx="60" cy="60" r="45" fill="#0284c7" />
             <text x="60" y="65" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="14">SVG</text>
@@ -288,7 +339,7 @@
     desenharGrafico();
 
     /*
-      3. Comparação técnica do Desafio Extra (SVG vs. Canvas):
+      3. Comparação técnica do Desafio Extra da Aula 05 (SVG vs. Canvas):
       - No SVG (3 linhas): cada forma é um elemento real no DOM e aceita addEventListener
         diretamente para mouseenter e mouseleave.
       - No Canvas (19 linhas): a área é apenas uma grade de pixels; exige uma função

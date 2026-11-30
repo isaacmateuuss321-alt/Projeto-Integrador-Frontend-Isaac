@@ -1,5 +1,5 @@
 /* ==========================================================================
-   First Step — Folha de Estilos Base (Aula 06)
+   First Step — Folha de Estilos (Aulas 06 e 07: Flexbox, Grid e Pseudo-classes)
    Nota sobre unidades tipográficas: Todo font-size deste projeto utiliza 'rem'
    (em vez de 'px') para respeitar o tamanho de fonte raiz configurado pelo
    usuário no navegador, garantindo acessibilidade e escala proporcional.
@@ -30,38 +30,49 @@ body {
   color: var(--cor-texto);
 }
 
-/* Seletor de ID para o cabeçalho único da página */
+/* Barra de navegação principal com Flexbox (Aula 07 - Passo 1) */
 #cabecalho-principal {
   background-color: var(--cor-primaria);
   color: var(--cor-superficie);
-  padding: var(--espaco-grande);
+  padding: var(--espaco-medio) var(--espaco-grande);
   border-bottom: 4px solid var(--cor-destaque);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espaco-medio);
+}
+
+.marca-topo {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-medio);
 }
 
 #cabecalho-principal h1 {
-  font-size: 2rem;
-  margin: var(--espaco-pequeno) 0;
+  font-size: 1.75rem;
+  margin: 0;
 }
 
 #cabecalho-principal p {
-  font-size: 1rem;
+  font-size: 0.9rem;
   color: #e2e8f0;
-  margin-bottom: var(--espaco-medio);
+  margin: 0.25rem 0 0 0;
 }
 
 /* Combinador descendente (#cabecalho-principal nav ul):
    Escolhido intencionalmente para estilizar apenas a lista de navegação do topo
-   em linha, sem afetar as listas de marcas ou de formulários no restante da página. */
+   em linha com Flexbox, sem afetar as listas de marcas ou de formulários. */
 #cabecalho-principal nav ul {
   list-style-type: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--espaco-medio);
+  gap: 0.75rem;
 }
 
-/* Estados de link na ordem LoVe / HAte (Link, Visited, Hover, Active) */
+/* Estados de link na ordem LoVe / HAte (Link, Visited, Hover, Active) + :focus-visible */
 a:link {
   color: var(--cor-secundaria);
   text-decoration: none;
@@ -81,20 +92,29 @@ a:active {
   color: var(--cor-destaque-hover);
 }
 
-/* Ajuste específico de contraste para os links sobre o fundo escuro do cabeçalho */
-#cabecalho-principal a:link,
-#cabecalho-principal a:visited {
+#cabecalho-principal nav a {
+  display: inline-block;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.375rem;
   color: #38bdf8;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-#cabecalho-principal a:hover,
-#cabecalho-principal a:active {
+#cabecalho-principal nav a:hover {
+  background-color: rgba(249, 115, 22, 0.15);
   color: var(--cor-destaque);
+  text-decoration: none;
+}
+
+#cabecalho-principal nav a:focus-visible {
+  outline: 2px solid var(--cor-destaque);
+  outline-offset: 2px;
+  color: var(--cor-superficie);
 }
 
 /* Container principal */
 main {
-  max-width: 56rem;
+  max-width: 60rem;
   margin: var(--espaco-grande) auto;
   padding: 0 var(--espaco-medio);
 }
@@ -117,12 +137,76 @@ main {
   padding-left: var(--espaco-pequeno);
 }
 
+/* Grade responsiva com CSS Grid sem media queries (Aula 07 - Passo 2) */
+.grade-modelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: var(--espaco-medio);
+}
+
+/* Cartões da grade com animação de hover usando transform (Aula 07 - Passo 4):
+   Escolhemos 'transform: translateY(-4px)' em vez de alterar 'width' ou 'height'
+   porque transform atua apenas na camada de composição (GPU) sem disparar
+   reflow/relayout dos demais elementos da grade, mantendo a animação fluida. */
+.card-modelo {
+  background-color: #f8fafc;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: var(--espaco-medio);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-modelo:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* Pseudo-classe estrutural :first-child (Aula 07 - Passo 3):
+   Diferencia visualmente o primeiro cartão da grade como modelo destaque editorial. */
+.card-modelo:first-child {
+  border-top: 4px solid var(--cor-destaque);
+  background-color: #fff7ed;
+}
+
+.tag-marca {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--cor-primaria);
+  color: var(--cor-superficie);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.25rem;
+  margin-bottom: var(--espaco-pequeno);
+}
+
+.card-modelo h3 {
+  font-size: 1.125rem;
+  margin: 0 0 var(--espaco-pequeno) 0;
+  color: var(--cor-primaria);
+}
+
+.card-modelo p {
+  font-size: 0.9rem;
+  margin: 0 0 var(--espaco-medio) 0;
+  color: #475569;
+}
+
 .destaque-box {
   background-color: #fff7ed;
   border: 1px solid #fdba74;
   border-radius: var(--raio-borda);
   padding: var(--espaco-medio);
   margin-bottom: var(--espaco-medio);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espaco-pequeno);
 }
 
 .botao-primario {
@@ -149,14 +233,14 @@ main {
 }
 
 /* Combinador filho direto (.lista-marcas > li):
-   Aplica espaçamento vertical apenas nos itens diretos da lista de marcas,
+   Aplica espaçamento vertical apenas nos itens diretos da lista,
    evitando interferir caso algum item venha a ter uma sublista interna. */
 .lista-marcas > li {
-  margin-bottom: var(--espaco-pequeno);
-  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
 }
 
-/* Estilização da tabela comparativa */
+/* Estilização da tabela comparativa + pseudo-classe estrutural :nth-child(even) */
 .tabela-comparativa {
   width: 100%;
   border-collapse: collapse;
@@ -176,7 +260,19 @@ main {
   color: var(--cor-superficie);
 }
 
-/* Desafio Extra: object-fit: cover com proporção panorâmica para exibir o tênis inteiro sem cortes */
+.tabela-comparativa tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* Selos interativos lado a lado com Flexbox */
+.selos-container {
+  display: flex;
+  align-items: center;
+  gap: var(--espaco-grande);
+  flex-wrap: wrap;
+}
+
+/* Desafio Extra Aula 06: object-fit: cover com proporção panorâmica para exibir o tênis inteiro */
 #destaque figure {
   margin: 0 0 var(--espaco-medio) 0;
 }
